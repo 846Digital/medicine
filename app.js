@@ -34,6 +34,7 @@ function finishOpening() {
 
 openButton.addEventListener('click', () => {
   openButton.disabled = true;
+  startMusic();
   // The source switches from the cover to the invitation in one frame.
   finishOpening();
 });
@@ -239,7 +240,7 @@ function setMusicState(playing) {
   musicLabel.innerHTML = playing ? 'Выключить звук,<br>сохранить настроение' : 'Включи звук,<br>для настроения';
 }
 
-// A gentle original piano sketch, synthesized locally. No automatic playback.
+// A gentle original piano sketch, synthesized locally.
 function pianoNote(midi, at, duration, gain) {
   const frequency = 440 * 2 ** ((midi - 69) / 12);
   const envelope = audioContext.createGain();
@@ -277,8 +278,9 @@ async function stopMusic() {
   setMusicState(false);
 }
 
-musicButton.addEventListener('click', async () => {
-  if (musicPlaying) { await stopMusic(); return; }
+async function startMusic() {
+  if (musicButton.disabled || musicPlaying) return;
+  musicButton.disabled = true;
   try {
     if (config.music) {
       externalAudio ??= new Audio(config.music);
@@ -301,7 +303,14 @@ musicButton.addEventListener('click', async () => {
   } catch {
     await stopMusic();
     musicLabel.textContent = 'Не удалось включить звук. Попробуйте ещё раз.';
+  } finally {
+    musicButton.disabled = false;
   }
+}
+
+musicButton.addEventListener('click', () => {
+  if (musicPlaying) stopMusic();
+  else startMusic();
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && musicPlaying) stopMusic(); });
 window.addEventListener('pagehide', stopMusic);
