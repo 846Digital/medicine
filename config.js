@@ -13,7 +13,7 @@ window.INVITATION_CONFIG = {
   groomPhotoCutout: 'assets/groom-photo-without-background.webp',
   groomPhotoVariant: 'cutout',
   bridePhoto: 'assets/bride-photo-without-background.webp',
-  closingPhoto: 'assets/couple.webp',
+  closingPhoto: 'assets/closing-couple.webp',
   // Фоновая музыка: Дмитрий Журавлёв — «Люблю любую».
   music: 'assets/dmitriy-zhuravlev-lyublyu-lyubuyu.mp3',
   // URL веб-приложения Google Apps Script, оканчивающийся на /exec.

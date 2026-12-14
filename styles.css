@@ -179,7 +179,7 @@ textarea::placeholder { color: var(--muted-ink); opacity: 1; }
 .closing-message-heart { display: block; margin: 16px auto 0; fill: currentColor; }
 .closing-scene { width: 86%; margin: 12cqw auto 0; }
 .closing-photo { width: 100%; margin: 0; background: var(--note-paper) url('assets/paper-grain.svg'); padding: 4cqw 4cqw 7cqw; transform: rotate(1.5deg); box-shadow: 1px 4px 13px var(--shadow); }
-.closing-photo img { width: 100%; aspect-ratio: 571 / 624; object-fit: cover; object-position: 50% 62%; filter: saturate(.8) contrast(1.03); }
+.closing-photo img { width: 100%; filter: saturate(.8) contrast(1.03); }
 .closing-photo figcaption { margin-top: 5cqw; text-align: center; font-family: var(--font-handwriting); font-size: 8cqw; line-height: 1.2; color: var(--stamp); }
 .custom-signature { font-family: var(--font-handwriting); font-weight: 400; font-size: 8cqw; white-space: nowrap; line-height: 1; display: block; position: absolute; bottom: -1cqw; left: 3cqw; color: var(--stamp); }
 .number-line .custom-signature, .date-line .custom-signature, .venue-name .custom-signature { position: static; font-size: 7.6cqw; text-align: center; }
